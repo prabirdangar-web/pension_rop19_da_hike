@@ -63,7 +63,6 @@
 
         @media (max-width: 640px) {
             .grid { grid-template-columns: 1fr; }
-            .parallel-grid { grid-template-columns: 1fr !important; }
         }
 
         .form-group {
@@ -171,67 +170,18 @@
             font-weight: 500;
         }
 
-        .parallel-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 20px;
+        .highlight-row {
+            background-color: #fef3c7;
         }
 
-        .parallel-card {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 16px;
+        .deduction-row {
+            background-color: #fef2f2;
         }
 
-        .parallel-card.highlighted {
-            background: #f0fdf4;
-            border-color: #bbf7d0;
-        }
-
-        .card-inner-title {
+        .highlight-text {
+            color: var(--accent);
             font-weight: 700;
-            font-size: 14px;
-            text-align: center;
-            border-bottom: 1px dashed var(--border);
-            padding-bottom: 6px;
-            margin-bottom: 12px;
-            color: var(--primary);
         }
-
-        .inner-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 14px;
-            margin-bottom: 6px;
-        }
-
-        .inner-row.total {
-            border-top: 2px solid var(--border);
-            padding-top: 6px;
-            font-weight: 700;
-            font-size: 15px;
-        }
-
-        .delta-box {
-            background: #eff6ff;
-            border: 1px dashed #bfdbfe;
-            border-radius: 6px;
-            padding: 16px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .delta-val {
-            font-size: 24px;
-            font-weight: 800;
-            color: #1e40af;
-        }
-
-        .highlight-row { background-color: #fef3c7; }
-        .deduction-row { background-color: #fef2f2; }
-        .highlight-text { color: var(--accent); font-weight: 700; }
 
         .note {
             background-color: var(--primary-light);
@@ -250,9 +200,6 @@
             .results-section { display: block !important; }
             .note { border-left: 2px solid black; background: none; }
             th { background-color: #f3f4f6 !important; color: black !important; }
-            .parallel-card { border: 1px solid black !important; background: white !important; }
-            .delta-box { border: 1px dashed black !important; background: white !important; }
-            .delta-val { color: black !important; }
         }
     </style>
 </head>
@@ -261,7 +208,7 @@
 <div class="container" id="pdfArea">
     <div class="header">
         <h1>পেনশন ও গ্র্যাচুইটি হিসাব বিবরণী (শিক্ষা দপ্তর)</h1>
-        <p>পশ্চিমবঙ্গ সরকারের ROPA-2019 বিধি ও সমান্তরাল মহার্ঘ ভাতা (DR) তুলনা বিশ্লেষণ</p>
+        <p>পশ্চিমবঙ্গ সরকারের ROPA-2019 বিধি ও অডিট নিয়ম অনুযায়ী সুনির্দিষ্ট গণনা পদ্ধতি</p>
     </div>
 
     <div class="grid">
@@ -279,11 +226,11 @@
             <input type="date" id="dob" onchange="autoCalculateDates()">
         </div>
         <div class="form-group">
-            <label for="dor">অবসর গ্রহণের তারিখ (DOR - স্বয়ংক্রিয় ৬০ বছর)</label>
+            <label for="dor">অবসর গ্রহণের তারিখ (DOR - ১ তারিখের বিশেষ নিয়ম সহ স্বয়ংক্রিয় ৬০ বছর)</label>
             <input type="text" id="dor" readonly placeholder="জন্মতারিখ দিলে এটি নিজে থেকেই তৈরি হবে">
         </div>
         <div class="form-group">
-            <label for="doj">প্রথম স্থায়ী পদে যোগদানের তারিখ (Select DOJ)</label>
+            <label for="doj">প্রথম স্থায়ী পদে যোগদানের তারিখ (Select DOJ)</label>
             <input type="date" id="doj" onchange="autoCalculateDates()">
         </div>
         <div class="form-group">
@@ -291,22 +238,18 @@
             <input type="number" id="lwpDays" min="0" placeholder="ছুটি না থাকলে ০ লিখুন" value="0">
         </div>
 
-        <div class="section-title">২. বেতন এবং সমান্তরাল DR কনফিগারেশন (Pay & Dual DR Matrix)</div>
+        <div class="section-title">২. বেতন এবং এলাউন্স কনফিগারেশন (Pay & Allowance Details)</div>
         <div class="form-group">
             <label for="lastBasic">শেষ উত্তোলিত মূল বেতন (Enter Last Drawn Basic Pay - ROPA 19)</label>
             <input type="number" id="lastBasic" min="0" placeholder="টাকার অংক লিখুন">
         </div>
         <div class="form-group">
+            <label for="daPct">প্রযোজ্য মহার্ঘ ভাতা হার (Enter Current DA Rate %)</label>
+            <input type="number" id="daPct" min="0" step="0.1" placeholder="উদাঃ 14">
+        </div>
+        <div class="form-group">
             <label for="ma">চিকিৎসা ভাতা (Medical Allowance - MA)</label>
             <input type="number" id="ma" min="0" value="500">
-        </div>
-        <div class="form-group">
-            <label for="currentDR">বর্তমান প্রচলিত DR হার (%)</label>
-            <input type="number" id="currentDR" value="18" min="0" step="0.1">
-        </div>
-        <div class="form-group">
-            <label for="newDR">নতুন প্রস্তাবিত/তুলনামূলক DR হার (%)</label>
-            <input type="number" id="newDR" value="38" min="0" step="0.1">
         </div>
         <div class="form-group">
             <label for="commutePct">পেনশন কমিউটেশনের হার সিলেক্ট করুন (% of Commute)</label>
@@ -326,105 +269,63 @@
     </div>
 
     <div class="results-section" id="resultsSection">
-        <div class="results-header">অফিশিয়াল পেনশন ও আর্থিক সুবিধা বিবরণী (Audit Statement)</div>
-        
+        <div class="results-header">অফিশিয়াল পেনশন ও আর্থিক সুবিধা বিবরণী (Audit Statement)</div>
         <table>
             <tr>
                 <th>কর্মচারীর নাম ও পদবী</th>
                 <td id="resBio">-</td>
             </tr>
             <tr>
-                <th>চাকুরির সময়সীমা রেখচিত্র</th>
+                <th>চাকুরির সময়সীমা রেখচিত্র</th>
                 <td id="resServiceSpan">-</td>
             </tr>
             <tr>
                 <th>মোট প্রকৃত চাকুরিকাল (বছর, মাস, দিন)</th>
                 <td id="resRawBreakdown">-</td>
             </tr>
-            <div id="imageContainer" style="text-align: center; margin: 15px 0;"></div>
             <tr class="highlight-row">
                 <th>অডিট অনুমোদিত কোয়ালিফাইং সার্ভিস</th>
                 <td id="resNetService" style="font-weight: bold; color: var(--primary);">-</td>
             </tr>
             <tr>
-                <th>গ্র্যাচুইটির জন্য মোট পারিশ্রমিক বেস (Basic + Current DR @ <span class="lbl-curr-dr">18</span>%)</th>
+                <th>গ্র্যাচুইটির জন্য মোট পারিশ্রমিক বেস (Basic + DA)</th>
                 <td id="resGratuityEmoluments">-</td>
             </tr>
             <tr class="highlight-row">
-                <th>চূড়ান্ত গ্র্যাচুইটি প্রদেয় অর্থ (স্থিরকৃত সর্বোচ্চ ১২ লক্ষ টাকা)</th>
+                <th>চূড়ান্ত গ্র্যাচুইটি প্রদেয় অর্থ (সর্বোচ্চ ১২ লক্ষ টাকা)</th>
                 <td id="resGratuity" class="highlight-text">-</td>
             </tr>
             <tr>
                 <th>মূল বেসিক পেনশন (শেষ বেসিকের অর্ধেক)</th>
                 <td id="resGrossPension">-</td>
             </tr>
+            <tr>
+                <th>পেনশনের ওপর প্রাপ্য মহার্ঘ ভাতা (DA on Pension)</th>
+                <td id="resDaOnPension">-</td>
+            </tr>
+            <tr>
+                <th>চিকিৎসা ভাতা (Medical Allowance)</th>
+                <td id="resMaOut">-</td>
+            </tr>
             <tr class="deduction-row">
                 <th>কমিউটেশনের জন্য মূল বেসিক থেকে কর্তন</th>
                 <td id="resCommDeduction" style="color: var(--danger); font-weight: bold;">-</td>
             </tr>
+            <tr class="highlight-row">
+                <th>প্রতিমাসে ব্যাংক অ্যাকাউন্টে প্রদেয় নেট পেনশন (Net Pension)</th>
+                <td id="resNetPension" style="font-weight: bold; color: var(--success); font-size: 16px;">-</td>
+            </tr>
             <tr>
-                <th>কমিউটেশন ল্যাম্পসাম এককালীন প্রাপ্ত অর্থ (CVP)</th>
+                <th>কমিউটেশন ফ্যাক্টর এবং এককালীন প্রাপ্ত ল্যাম্পসাম অর্থ (CVP)</th>
                 <td id="resCvp">-</td>
             </tr>
         </table>
-
-        <div class="results-header" style="margin-top: 25px;">সমান্তরাল মাসিক নেট পেনশন তুলনামূলক বিবরণী</div>
-        <div class="parallel-grid">
-            <div class="parallel-card">
-                <div class="card-inner-title">বর্তমান DR সিনারিও কেস</div>
-                <div class="inner-row">
-                    <span>মূল বেসিক পেনশন:</span>
-                    <span class="view-gross-pension">₹0</span>
-                </div>
-                <div class="inner-row">
-                    <span>পেনশন DR (<span class="lbl-curr-dr">18</span>%):</span>
-                    <span id="valCurrentDR">₹0</span>
-                </div>
-                <div class="inner-row">
-                    <span>চিকিৎসা ভাতা (M.A.):</span>
-                    <span class="view-ma">₹0</span>
-                </div>
-                <div class="inner-row deduction-row" style="padding: 2px 4px; border-radius: 4px;">
-                    <span>(-) কমিউটেশন রিকভারি:</span>
-                    <span class="view-comm-deduct" style="color: var(--danger);">₹0</span>
-                </div>
-                <div class="inner-row total" style="color: var(--text-dark);">
-                    <span>নেট মাসিক পেনশন:</span>
-                    <span id="valCurrentNet">₹0</span>
-                </div>
-            </div>
-
-            <div class="parallel-card highlighted">
-                <div class="card-inner-title" style="color: var(--success);">সংশোধিত DR সিনারিও কেস</div>
-                <div class="inner-row">
-                    <span>মূল বেসিক পেনশন:</span>
-                    <span class="view-gross-pension">₹0</span>
-                </div>
-                <div class="inner-row" style="color: var(--success); font-weight: 600;">
-                    <span>পেনশন DR (<span class="lbl-new-dr">38</span>%):</span>
-                    <span id="valNewDR">₹0</span>
-                </div>
-                <div class="inner-row">
-                    <span>চিকিৎসা ভাতা (M.A.):</span>
-                    <span class="view-ma">₹0</span>
-                </div>
-                <div class="inner-row deduction-row" style="padding: 2px 4px; border-radius: 4px;">
-                    <span>(-) কমিউটেশন রিকভারি:</span>
-                    <span class="view-comm-deduct" style="color: var(--danger);">₹0</span>
-                </div>
-                <div class="inner-row total" style="color: var(--success); border-top-color: #bbf7d0;">
-                    <span>নেট মাসিক পেনশন:</span>
-                    <span id="valNewNet">₹0</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="delta-box">
-            <span style="font-weight: 600; color: #4b5563; font-size: 14px;">DR বৃদ্ধির ফলে প্রতি মাসে প্রকৃত পেনশন বৃদ্ধির পরিমাণ (Net Monthly Gain)</span>
-            <div class="delta-val" id="valNetIncrease">₹0</div>
-            <span style="font-size: 12px; color: #6b7280; font-style: italic;">
-                *অডিট নিয়ম অনুসারে ডেসিমেল পয়েন্টের ভগ্নাংশ অংশকে পরবর্তী পূর্ণ টাকায় রাউন্ড-আপ করা হয়েছে (+₹1 Rule)।
-            </span>
+        
+        <div class="note">
+            <strong>বিধিবদ্ধ সরকারি নিয়মের নির্দেশিকা:</strong> <br>
+            ১. <strong>অবসর তারিখ নির্ধারণ বিধি (১ তারিখের স্পেশাল রুল):</strong> কর্মচারীর জন্ম মাসের ১ তারিখ হলে পূর্ববর্তী মাসের শেষ দিনে এবং ২ থেকে ৩১ তারিখের মধ্যে হলে সেই মাসেরই শেষ দিনে ৬০ বছর পূর্ণ সাপেক্ষে অবসর (DOR) নির্ধারিত হয়েছে। <br>
+            ২. <strong>সার্ভিস রাউন্ডিং স্ল্যাব বিধি:</strong> আপনার দেওয়া সুনির্দিষ্ট সূত্র <code>MIN(Years + INT(Months/3)*0.25, 33)</code> (প্রতি পূর্ণ ৩ মাসে ০.২৫ বছর; যেমন ২৬ বছর ৭ মাস = ২৬.৫, ২৬ বছর ৫ মাস = ২৬.২৫) প্রয়োগ করে বছর নির্ধারণ করা হয়েছে। <br>
+            ৩. <strong>মাসিক নেট পেনশন হিসাব:</strong> <code>(মূল বেসিক পেনশন + পেনশনের DA + চিকিৎসা ভাতা) - কমিউটেড বেসিক অংশ</code>।
         </div>
     </div>
 </div>
@@ -443,10 +344,12 @@
 
         let dorYear = birthYear + 60;
 
-        // অডিট রুলস: মাসের ১ তারিখে জন্ম হলে আগের মাসের শেষ দিনে রিটায়ারমেন্ট হবে
+        // অডিট রুলস: মাসের ১ তারিখে জন্ম হলে আগের মাসের শেষ দিনে রিটায়ারমেন্ট হবে
         if (birthDay === 1) {
+            // birthMonth এখানে ০ হলে (জানুয়ারি), New Date(dorYear, 0, 0) করলে সেটি আগের বছরের ৩১শে ডিসেম্বর (২০২৫) এ চলে যাবে।
             calculatedDORDate = new Date(dorYear, birthMonth, 0);
         } else {
+            // ২ তারিখ থেকে বাকিদের ক্ষেত্রে সেই মাসেরই শেষ দিন
             calculatedDORDate = new Date(dorYear, birthMonth + 1, 0);
         }
         
@@ -457,27 +360,12 @@
         document.getElementById('dor').value = `${dd}-${mm}-${yyyy}`;
     }
 
-    // Strict ceiling rule: If any decimal paise part exists, add 1 Rupee (Upward ceiling rounding)
-    function calculateStrictCeilingDR(basePension, ratePercent) {
-        let rawDRAmt = basePension * (ratePercent / 100);
-        let integerPart = Math.floor(rawDRAmt);
-        let fractionalPart = rawDRAmt - integerPart;
-        
-        fractionalPart = Math.round(fractionalPart * 100) / 100;
-        
-        if (fractionalPart > 0) {
-            return integerPart + 1;
-        }
-        return integerPart;
-    }
-
     function calculateBenefits() {
         const name = document.getElementById('empName').value;
         const designation = document.getElementById('designation').value;
         const dojInput = document.getElementById('doj').value;
         const lastBasic = parseFloat(document.getElementById('lastBasic').value) || 0;
-        const currentDRRate = parseFloat(document.getElementById('currentDR').value) || 0;
-        const newDRRate = parseFloat(document.getElementById('newDR').value) || 0;
+        const daPct = parseFloat(document.getElementById('daPct').value) || 0;
         const ma = parseFloat(document.getElementById('ma').value) || 0;
         const commutePct = parseFloat(document.getElementById('commutePct').value) || 0;
         const lwp = parseInt(document.getElementById('lwpDays').value) || 0;
@@ -487,7 +375,7 @@
             return;
         }
         if (lastBasic <= 0) {
-            alert("দয়া করে সঠিক শেষ উত্তোলিত মূল বেতন (Basic Pay) ইনপুট করুন।");
+            alert("দয়া করে সঠিক শেষ উত্তোলিত মূল বেতন (Basic Pay) ইনপুট করুন।");
             return;
         }
 
@@ -495,14 +383,14 @@
         let start = new Date(doj);
         let end = new Date(calculatedDORDate);
         
-        end.setDate(end.getDate() + 1); // চাকুরির শেষ দিনটিকে গণনায় অন্তর্ভুক্ত করার নিয়ম
+        end.setDate(end.getDate() + 1); // চাকুরির শেষ দিনটিকে গণনায় অন্তর্ভুক্ত করার নিয়ম
 
         if (lwp > 0) {
             start.setDate(start.getDate() + lwp);
         }
 
         if (start >= end) {
-            alert("ভুল তথ্য: ছুটির দিন বাদ দেওয়ার পর যোগদানের তারিখ অবসরের তারিখের সমান বা বেশি হয়ে যাচ্ছে।");
+            alert("ভুল তথ্য: ছুটির দিন বাদ দেওয়ার পর যোগদানের তারিখ অবসরের তারিখের সমান বা বেশি হয়ে যাচ্ছে।");
             return;
         }
 
@@ -520,31 +408,25 @@
             nMonths += 12;
         }
 
-        // --- কাস্টম স্ল্যাব অডিট ফর্মুলা ---
-        let halfYearsFromMonths = 0;
-        if (nMonths >= 9) {
-            halfYearsFromMonths = 3;
-        } else if (nMonths >= 6) {
-            halfYearsFromMonths = 2;
-        } else if (nMonths >= 3) {
-            halfYearsFromMonths = 1;
-        }
-
-        let totalHalfYears = halfYearsFromMonths + (nYears * 2);
-        let qualifyingServiceYears = totalHalfYears / 2;
+        // --- কোয়ার্টার (৩ মাস = ০.২৫ বছর) স্ল্যাব ফর্মুলা ---
+        // যেমন: ২৬ বছর ৭ মাস = ২৬.৫ ; ২৬ বছর ৫ মাস = ২৬.২৫ ; ২৬ বছর ২ মাস = ২৬ ; ২৬ বছর ৯ মাস = ২৬.৭৫
+        let quarters = Math.floor(nMonths / 3);
+        let extraYears = quarters * 0.25;
+        let qualifyingServiceYears = nYears + extraYears;
+        let totalHalfYears = qualifyingServiceYears * 2;
         
         if (qualifyingServiceYears > 33) {
             qualifyingServiceYears = 33;
             totalHalfYears = 66;
         }
 
-        // --- গ্র্যাচুইটি হিসাব (Calculated strictly based on current baseline configuration) ---
-        let currentDaAmountForGratuity = Math.round(lastBasic * (currentDRRate / 100));
-        let gratuityEmoluments = lastBasic + currentDaAmountForGratuity;
+        // --- ফাইনান্সিয়াল হিসাব ---
+        let currentDaAmount = Math.round(lastBasic * (daPct / 100));
+        let gratuityEmoluments = lastBasic + currentDaAmount;
+        
         let gratuity = Math.round((gratuityEmoluments * totalHalfYears) / 4);
         if (gratuity > 1200000) gratuity = 1200000;
 
-        // --- মূল বেসিক পেনশন ---
         let grossPension = 0;
         if (qualifyingServiceYears >= 20) {
             grossPension = Math.round(lastBasic * 0.50);
@@ -557,30 +439,16 @@
             if (grossPension > 100500) grossPension = 100500;
         }
 
-        // --- অবিকল অপরিবর্তিত রাখা কমিউটেশন রিকভারি এবং ল্যাম্পসাম ---
+        let daOnPension = Math.round(grossPension * (daPct / 100));
         let commutedMonthlyBasic = Math.round(grossPension * (commutePct / 100));
+        
+        let netTakeHomePension = (grossPension + daOnPension + ma) - commutedMonthlyBasic;
+        if (netTakeHomePension < 0) netTakeHomePension = 0;
+
         const factor = 8.194;
         const cvp = Math.round(commutedMonthlyBasic * factor * 12);
 
-        // --- সমান্তরাল নেট পেনশন গণনা (Dual DR Tracker) ---
-        let drAmtCurrent = calculateStrictCeilingDR(grossPension, currentDRRate);
-        let netPensionCurrent = (grossPension + drAmtCurrent + ma) - commutedMonthlyBasic;
-        if (netPensionCurrent < 0) netPensionCurrent = 0;
-
-        let drAmtNew = calculateStrictCeilingDR(grossPension, newDRRate);
-        let netPensionNew = (grossPension + drAmtNew + ma) - commutedMonthlyBasic;
-        if (netPensionNew < 0) netPensionNew = 0;
-
-        let netIncreaseBenefit = netPensionNew - netPensionCurrent;
-
-        // --- ডাটা লেবেল আপডেট ---
-        document.querySelectorAll('.lbl-curr-dr').forEach(el => el.innerText = currentDRRate);
-        document.querySelectorAll('.lbl-new-dr').forEach(el => el.innerText = newDRRate);
-        document.querySelectorAll('.view-gross-pension').forEach(el => el.innerText = "₹" + grossPension.toLocaleString('en-IN'));
-        document.querySelectorAll('.view-ma').forEach(el => el.innerText = "₹" + ma.toLocaleString('en-IN'));
-        document.querySelectorAll('.view-comm-deduct').forEach(el => el.innerText = "₹" + commutedMonthlyBasic.toLocaleString('en-IN'));
-
-        // --- ডাটা রেন্ডারিং (মূল সারণী) ---
+        // --- ডাটা রেন্ডারিং ---
         document.getElementById('resBio').innerText = `${name} | পদবী: ${designation}`;
         const formatDDate = (d) => String(d.getDate()).padStart(2,'0') + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + d.getFullYear();
         
@@ -589,24 +457,19 @@
 
         document.getElementById('resServiceSpan').innerText = `যোগদান: ${formatDDate(doj)} | অবসর: ${formatDDate(originalDOR)} (অবৈতনিক ছুটি: ${lwp} দিন বাদ)`;
         document.getElementById('resRawBreakdown').innerText = `${nYears} বছর, ${nMonths} মাস, ${nDays} দিন`;
-        document.getElementById('resNetService').innerText = `${qualifyingServiceYears} বছর (অবশিষ্ট ${nMonths} মাস থেকে নীতি অনুযায়ী +${halfYearsFromMonths}টি হাফ-ইয়ার যুক্ত)`;
-        document.getElementById('resGratuityEmoluments').innerText = `বেসিক ₹${lastBasic.toLocaleString('en-IN')} + ডিএ ₹${currentDaAmountForGratuity.toLocaleString('en-IN')} = মোট ₹${gratuityEmoluments.toLocaleString('en-IN')}`;
+        document.getElementById('resNetService').innerText = `${qualifyingServiceYears} বছর (অবশিষ্ট ${nMonths} মাস থেকে নীতি অনুযায়ী +${extraYears} বছর যুক্ত, প্রতি ৩ মাসে ০.২৫ বছর)`;
+        document.getElementById('resGratuityEmoluments').innerText = `বেসিক ₹${lastBasic.toLocaleString('en-IN')} + ডিএ ₹${currentDaAmount.toLocaleString('en-IN')} = মোট ₹${gratuityEmoluments.toLocaleString('en-IN')}`;
         document.getElementById('resGratuity').innerText = "₹" + gratuity.toLocaleString('en-IN');
         document.getElementById('resGrossPension').innerText = "₹" + grossPension.toLocaleString('en-IN');
+        document.getElementById('resDaOnPension').innerText = "₹" + daOnPension.toLocaleString('en-IN');
+        document.getElementById('resMaOut').innerText = "₹" + ma.toLocaleString('en-IN');
         document.getElementById('resCommDeduction').innerText = "₹" + commutedMonthlyBasic.toLocaleString('en-IN') + ` (${commutePct}%)`;
-        document.getElementById('resCvp').innerText = `কমিউটেশন ফ্যাক্টর: ${factor} | সর্বমোট এককালীন প্রাপ্ত ল্যাম্পসাম অর্থ: ₹${cvp.toLocaleString('en-IN')}`;
-
-        // --- তুলনামূলক কার্ডের ভ্যালু রেন্ডারিং ---
-        document.getElementById('valCurrentDR').innerText = "₹" + drAmtCurrent.toLocaleString('en-IN');
-        document.getElementById('valCurrentNet').innerText = "₹" + netPensionCurrent.toLocaleString('en-IN');
-        document.getElementById('valNewDR').innerText = "₹" + drAmtNew.toLocaleString('en-IN');
-        document.getElementById('valNewNet').innerText = "₹" + netPensionNew.toLocaleString('en-IN');
-        
-        // --- নিট লাভ ড্যাশবোর্ড ---
-        document.getElementById('valNetIncrease').innerText = "₹" + netIncreaseBenefit.toLocaleString('en-IN');
+        document.getElementById('resNetPension').innerText = "₹" + netTakeHomePension.toLocaleString('en-IN') + " প্রতি মাসে";
+        document.getElementById('resCvp').innerText = `কমিউটেশন ফ্যাক্টর: ${factor} | সর্বমোট এককালীন প্রাপ্ত অর্থ: ₹${cvp.toLocaleString('en-IN')}`;
 
         document.getElementById('resultsSection').style.display = 'block';
         document.getElementById('pdfBtn').style.display = 'inline-block';
+        
         document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
     }
 
